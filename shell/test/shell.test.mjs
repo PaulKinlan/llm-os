@@ -1,12 +1,17 @@
-import { test } from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-process.env.LLMOS_DATA_DIR = await fs.mkdtemp(path.join(os.tmpdir(), "llmos-test-"));
+const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "llmos-test-"));
+process.env.LLMOS_DATA_DIR = dataDir;
 process.env.LLMOS_FAKE_LLM = "1";
 process.env.LLMOS_DRY_RUN = "1";
+
+after(async () => {
+  await fs.rm(dataDir, { recursive: true, force: true });
+});
 
 const { validateInput } = await import("../lib/validate.mjs");
 const store = await import("../lib/store.mjs");

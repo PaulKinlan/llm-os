@@ -47,8 +47,8 @@ function allowed(req) {
 }
 
 async function serveStatic(res, rel) {
-  const file = path.normalize(path.join(PUBLIC, rel));
-  if (!file.startsWith(PUBLIC)) return send(res, 404, "not found");
+  const file = path.resolve(PUBLIC, rel.replace(/^\/+/, ""));
+  if (!file.startsWith(PUBLIC + path.sep)) return send(res, 404, "not found");
   try {
     const data = await fs.readFile(file);
     res.writeHead(200, { "content-type": MIME[path.extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
