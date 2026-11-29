@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "LLMOS_FAKE_LLM=1 LLMOS_DRY_RUN=1 node server.mjs",
+    "check": "node scripts/check.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
